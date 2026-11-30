@@ -57,12 +57,4 @@ public class ClubMapper {
         LocalDate date = LocalDate.parse(tokens[3]);
         return new TrainingResult(disciplin, time, date);
     }
-
-    public TrainingResult fromTrainingCsv(String line) {
-        String[] tokens = line.split(delimiter);
-        SwimDisciplin disciplin = SwimDisciplin.valueOf(tokens[1]);
-        double time = Double.parseDouble(tokens[2]);
-        LocalDate date = LocalDate.parse(tokens[3]);
-        return new TrainingResult(disciplin, time, date);
-    }
 }
