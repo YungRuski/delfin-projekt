@@ -38,7 +38,7 @@ public class ClubSaver {
             for (Member member : members) {
                 if(member instanceof MemberCompetitive competitive) {
                     for (TrainingResult result : competitive.getTrainingResults()) {
-                        writer.write(mapper.toCsv(result, competitive.getMemberID()));
+                        writer.write(mapper.toTrainingCsv(result, competitive.getMemberID()));
                         writer.write("\n");
                     }
                 }

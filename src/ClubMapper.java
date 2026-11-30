@@ -46,8 +46,15 @@ public class ClubMapper {
         return new CompetitionResult(disciplin, tokens[2], placement, time, date);
     }
 
-    public String toCsv(TrainingResult result, int memberID) {
-        return memberID + delimiter + result.getDisciplin() + delimiter + result.getTime() +
-                delimiter + result.getDate();
+    public String toTrainingCsv(TrainingResult results, int memberID) {
+        return memberID + delimiter + results.getDisciplin() + delimiter + results.getTime() +
+                delimiter + results.getDate();
+    }
+    public TrainingResult fromTrainingCsv(String line) {
+        String[] tokens = line.split(delimiter);
+        SwimDisciplin disciplin = SwimDisciplin.valueOf(tokens[1]);
+        double time = Double.parseDouble(tokens[2]);
+        LocalDate date = LocalDate.parse(tokens[3]);
+        return new TrainingResult(disciplin, time, date);
     }
 }

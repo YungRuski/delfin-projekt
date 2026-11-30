@@ -38,7 +38,7 @@ public class MemberCompetitiveTest {
         TrainingResult result = new TrainingResult(SwimDisciplin.CRAWL, 30.5, LocalDate.of(2010, 2, 25));
 
         //Act
-        member.addTrainingResults(result);
+        member.addTrainingResult(result);
 
         //Assertion
         assertEquals(1, member.getTrainingResults().size());

@@ -38,4 +38,20 @@ public class ClubLoader {
             }
         }
     }
-}
+
+    public void loadTrainingResults(Path path, Club club) throws IOException {
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] tokens = line.split(",");
+                int memberID = Integer.parseInt(tokens[0]);
+                for (Member member : club.getMembers()) {
+                    if (member instanceof MemberCompetitive training && member.getMemberID() == memberID) {
+                        TrainingResult result = mapper.fromTrainingCsv(line);
+                        training.addTrainingResult(result);
+                    }
+                }
+            }
+        }
+    }
+    }
