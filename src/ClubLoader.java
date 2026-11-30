@@ -7,6 +7,7 @@ import java.util.List;
 
 public class ClubLoader {
     private ClubMapper mapper;
+    private String delimiter = ",";
 
     public ClubLoader(ClubMapper mapper) {
         this.mapper = mapper;
@@ -27,10 +28,10 @@ public class ClubLoader {
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             String line;
             while ((line = reader.readLine()) != null) {
-                String[] tokens = line.split(",");
+                String[] tokens = line.split(delimiter);
                 int memberID = Integer.parseInt(tokens[0]);
                 for (Member member : club.getMembers()) {
-                    if(member instanceof MemberCompetitive competitive && member.getMemberID() == memberID) {
+                    if (member instanceof MemberCompetitive competitive && member.getMemberID() == memberID) {
                         CompetitionResult result = mapper.fromCompetitionCsv(line);
                         competitive.addCompetitionResult(result);
                     }

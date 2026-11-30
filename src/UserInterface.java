@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -98,7 +99,6 @@ public class UserInterface {
     } catch (IOException e) {
       IO.println("Der skete en fejl: " + e.getLocalizedMessage());
     }
-  }
 
   public void saveCompetitionResults() {
     try {
@@ -113,28 +113,98 @@ public class UserInterface {
   public void showPaidMembers() {
     List<Member> paidMembers = club.getPaidMembers();
 
-    if (paidMembers.isEmpty()) {
-      IO.println("Ingen medlemmer har betalt");
-      return;
+    public void saveMembers() {
+        try {
+            saver.saveMembers(club.getMembers(), Path.of("data/members.csv"));
+            IO.println("Du har gemt medlemmet");
+        } catch (IOException e) {
+            IO.println("Der skete en fejl: " + e.getLocalizedMessage());
+        }
     }
-    IO.println("Betalte medlemmer");
-    for (var member : paidMembers) {
-      IO.println(member.getName());
-    }
-  }
 
-  public void showUnPaidMembers() {
-    List<Member> unpaidMembers = club.getUnpaidMembers();
+    public void saveCompetitionResults() {
+        try {
+            saver.saveCompetitionResults(club.getMembers(), Path.of("data/competitionResults.csv"));
+            IO.println("Du har gemt konkurrence resultaterne");
+        } catch (IOException e) {
+            IO.println("Der skete en fejl: " + e.getLocalizedMessage());
+        }
+    }
 
-    if (unpaidMembers.isEmpty()) {
-      IO.println("Alle medlemmer har betalt");
-      return;
+    public void saveTrainingResults() {
+        try {
+            saver.saveTrainingResults(club.getMembers(), Path.of("data/trainingResults.csv"));
+            IO.println("Du har gemt træningsresultaterne");
+        } catch (IOException e) {
+            IO.println("Der skete en fejl: " + e.getLocalizedMessage());
+        }
     }
-    IO.println("Members i restance");
-    for (var member : unpaidMembers) {
-      IO.println(member.getName());
+
+    // "return;" Stopper metoden hvis ikke der er noget opfyldt
+    public void showPaidMembers() {
+        List<Member> paidMembers = club.getPaidMembers();
+
+        if (paidMembers.isEmpty()) {
+            IO.println("Ingen medlemmer har betalt");
+            return;
+        }
+        IO.println("Betalte medlemmer");
+        for (var member : paidMembers) {
+            IO.println(member.getName());
+        }
     }
-  }
+
+    public void showUnPaidMembers() {
+        List<Member> unpaidMembers = club.getUnpaidMembers();
+
+        if (unpaidMembers.isEmpty()) {
+            IO.println("Alle medlemmer har betalt");
+            return;
+        }
+        IO.println("Members i restance");
+        for (var member : unpaidMembers) {
+            IO.println(member.getName());
+        }
+    }
+
+    public void showExpectedFee() {
+        IO.println("Forventet kontigent: " + club.calculateExpectedFee() + "kr. ");
+    }
+
+    public void registerPayment() {
+        int memberID = readInt("Indtast medlemsnummer: ");
+        for (var member : club.getMembers()) {
+            if (member.getMemberID() == memberID) {
+                member.setPaid(true);
+                saveMembers();
+                IO.println(member.getName() + " har betalt");
+                return;
+            }
+        }
+        IO.println("Medlemmet findes ikke");
+    }
+
+    public void createRegularMember() {
+        int memberID = getAvailableMemberID();
+        String name = IO.readln("Indtast navn på medlem: ");
+        LocalDate dateOfBirth = readDate("Indtast medlemmets fødselsdato (YYYY-MM-DD): ");
+
+        int statusChoice = readInt("""
+                Vælg medlemsstatus:
+                1. Aktiv
+                2. Passiv \n""");
+        boolean isActive;
+        while (statusChoice != 1 && statusChoice != 2) {
+            statusChoice = readInt("Tast gyldigt indput");
+        }
+        if (statusChoice == 1) {
+            isActive = true;
+        } else {
+            isActive = false;
+        }
+        club.addMember(new Member(memberID, name, dateOfBirth, isActive));
+        saveMembers();
+    }
 
   public void showExpectedFee() {
     IO.println("Forventet kontigent: " + club.calculateExpectedFee() + "kr. ");
