@@ -44,14 +44,15 @@ public class ClubLoader {
         try (BufferedReader reader = Files.newBufferedReader(path)) {
             String line;
             while ((line = reader.readLine()) != null) {
-                String[] tokens = line.split(delimiter);
+                String[] tokens = line.split(",");
                 int memberID = Integer.parseInt(tokens[0]);
-                MemberCompetitive competitive = club.findCompetitiveMember(memberID);
-                if (competitive != null) {
-                    TrainingResult result = mapper.fromTrainingCsv(line);
-                    competitive.addTrainingResults(result);
+                for (Member member : club.getMembers()) {
+                    if (member instanceof MemberCompetitive training && member.getMemberID() == memberID) {
+                        TrainingResult result = mapper.fromTrainingCsv(line);
+                        training.addTrainingResult(result);
+                    }
                 }
             }
         }
     }
-}
+    }

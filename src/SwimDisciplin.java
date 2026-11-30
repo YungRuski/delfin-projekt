@@ -1,6 +1,6 @@
 public enum SwimDisciplin {
-  BUTTERFLY,
-  CRAWL,
-  BACKSTROKE,
-  BREASTSTROKE,
+    BUTTERFLY,
+    CRAWL,
+    BACKSTROKE,
+    BREASTSTROKE
 }

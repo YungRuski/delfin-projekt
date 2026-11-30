@@ -31,7 +31,7 @@ public class CompetitionResult {
     return time;
   }
 
-  public LocalDate getDate(){
+  public LocalDate getDate() {
     return date;
   }
 
