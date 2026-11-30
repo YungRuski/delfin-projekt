@@ -60,11 +60,11 @@ public class UserInterface {
     }
   }
 
-public void kassererLogin() {
-  IO.println("*******************");
-  String username = IO.readln("Username: ");
-  String password = IO.readln("Password: ");
-  if (loginManager.loginKasserer(username, password)) {
+  public void kassererLogin() {
+    IO.println("*******************");
+    String username = IO.readln("Username: ");
+    String password = IO.readln("Password: ");
+    if (loginManager.loginKasserer(username, password)) {
       IO.println("1. Betalte medlemmer");
       IO.println("2. Medlemmer i restance");
       IO.println("3. Forventet kontigent");
@@ -82,16 +82,16 @@ public void kassererLogin() {
     }
   }
 
-public int getAvailableMemberID() {
-  int memberID = Integer.parseInt(IO.readln("Indtast medlemsnummer: "));
-  while (club.memberIdExists(memberID)) {
-    IO.println("Medlemsnummeret eksistere allerede, prøv igen.");
-    memberID = Integer.parseInt(IO.readln("Indtast medlemsnummer: "));
+  public int getAvailableMemberID() {
+    int memberID = Integer.parseInt(IO.readln("Indtast medlemsnummer: "));
+    while (club.memberIdExists(memberID)) {
+      IO.println("Medlemsnummeret eksistere allerede, prøv igen.");
+      memberID = Integer.parseInt(IO.readln("Indtast medlemsnummer: "));
+    }
+    return memberID;
   }
-  return memberID;
-}
 
-  public void saveMembers () {
+  public void saveMembers() {
     try {
       saver.saveMembers(club.getMembers(), Path.of("data/members.csv"));
       IO.println("Du har gemt medlemmet");
@@ -100,7 +100,7 @@ public int getAvailableMemberID() {
     }
   }
 
-  public void saveCompetitionResults () {
+  public void saveCompetitionResults() {
     try {
       saver.saveCompetitionResults(club.getMembers(), Path.of("data/competitionResults.csv"));
       IO.println("Du har gemt konkurrence resultaterne");
@@ -108,8 +108,9 @@ public int getAvailableMemberID() {
       IO.println("Der skete en fejl: " + e.getLocalizedMessage());
     }
   }
-// "return;" Stopper metoden hvis ikke der er noget opfyldt
-  public void showPaidMembers () {
+
+  // "return;" Stopper metoden hvis ikke der er noget opfyldt
+  public void showPaidMembers() {
     List<Member> paidMembers = club.getPaidMembers();
 
     if (paidMembers.isEmpty()) {
@@ -122,7 +123,7 @@ public int getAvailableMemberID() {
     }
   }
 
-  public void showUnPaidMembers () {
+  public void showUnPaidMembers() {
     List<Member> unpaidMembers = club.getUnpaidMembers();
 
     if (unpaidMembers.isEmpty()) {
@@ -135,11 +136,11 @@ public int getAvailableMemberID() {
     }
   }
 
-  public void showExpectedFee () {
+  public void showExpectedFee() {
     IO.println("Forventet kontigent: " + club.calculateExpectedFee() + "kr. ");
   }
 
-  public void registerPayment () {
+  public void registerPayment() {
     int memberID = Integer.parseInt(IO.readln("Indtast medlemsnummer: "));
     for (var member : club.getMembers()) {
       if (member.getMemberID() == memberID) {
@@ -152,7 +153,7 @@ public int getAvailableMemberID() {
     IO.println("Medlemmet findes ikke");
   }
 
-  public void createRegularMember () {
+  public void createRegularMember() {
     int memberID = getAvailableMemberID();
     String name = IO.readln("Indtast navn på medlem: ");
     LocalDate dateOfBirth = LocalDate.parse(IO.readln("Indtast medlemmets fødselsdato (YYYY-MM-DD): "));
@@ -174,7 +175,7 @@ public int getAvailableMemberID() {
     saveMembers();
   }
 
-  public void createCompetitionMember () {
+  public void createCompetitionMember() {
     int memberID = getAvailableMemberID();
     String name = IO.readln("Indtast navn på medlem: ");
     LocalDate dateOfBirth = LocalDate.parse(IO.readln("Indtast medlemmets fødselsdato (YYYY-MM-DD): "));
@@ -182,34 +183,34 @@ public int getAvailableMemberID() {
     saveMembers();
   }
 
-  public void removeMember () {
+  public void removeMember() {
     int memberID = Integer.parseInt(IO.readln("Tast ID'et på medlemmet der skal fjernes: "));
     club.removeMember(memberID);
     saveMembers();
   }
 
-  public void trainerLogin () {
+  public void trainerLogin() {
     IO.println("*******************");
     String username = IO.readln("Username: ");
     String password = IO.readln("Password: ");
     if (loginManager.loginTrainer(username, password)) {
       IO.println("1. Tilføj konkurrence resultat");
-      IO.println("2. Tilføj trænings resultat");
+      IO.println("2. Tilføj træning resultat");
       IO.println("3. Få konkurrence top 5 pr disciplin");
       IO.println("4. Få trænings top 5 pr disciplin ");
-      int choice = Integer.parseInt(IO.readln("Vælg 1 eller 2: "));
+      int choice = Integer.parseInt(IO.readln("Vælg 1, 2, 3 eller 4: "));
       switch (choice) {
         case 1 -> createCompetitionResult();
-//        case 2 -> createTrainingResult();
+        case 2 -> createTrainingResult();
         case 3 -> showCompetitionTop5s();
-//        case 4 -> showTrainingTop5s();
+        case 4 -> showTrainingResultTop5s();
       }
     } else {
       IO.println("Forkert brugernavn eller kodeord");
     }
   }
 
-  public SwimDisciplin selectSwimDisciplin () {
+  public SwimDisciplin selectSwimDisciplin() {
     SwimDisciplin[] disciplinList = SwimDisciplin.values();
     for (int i = 0; i < disciplinList.length; i++) {
       IO.println((i + 1) + ": " + disciplinList[i]);
@@ -221,7 +222,7 @@ public int getAvailableMemberID() {
     return disciplinList[disciplinChoice - 1];
   }
 
-  public void createCompetitionResult () {
+  public void createCompetitionResult() {
     int memberID = Integer.parseInt(IO.readln("Indtast medlemmets nummer: "));
     MemberCompetitive competitive = club.findCompetitiveMember(memberID);
     if (competitive != null) {
@@ -236,7 +237,9 @@ public int getAvailableMemberID() {
     } else {
       IO.println("Ingen medlemmer med det medlemsnummer.");
     }
-  }public void showCompetitionTop5s() {
+  }
+
+  public void showCompetitionTop5s() {
     int memberID = Integer.parseInt(IO.readln("Indtast medlemmets nummer: "));
     MemberCompetitive competitionMedlem = club.findCompetitiveMember(memberID);
 
@@ -259,7 +262,7 @@ public int getAvailableMemberID() {
   }
 
   public void printCompetitionTop5(SwimDisciplin disciplin, ArrayList<Double> times) {
-    IO.println("Top 5 in Competition " + disciplin);
+    IO.println("Top 5 i Competition " + disciplin);
 
     if (times.isEmpty()) {
       IO.println("Ingen resultater endnu");
@@ -269,11 +272,62 @@ public int getAvailableMemberID() {
       int place = i + 1;
       double time = times.get(i);
       IO.println(place + ". " + time + " sekunder");
+
+      IO.println("");
     }
+  }
+
+  public void createTrainingResult() {
+    int memberID = Integer.parseInt(IO.readln("Indtast medlemmets nummer: "));
+    MemberCompetitive training = club.findCompetitiveMember(memberID);
+    if (training != null) {
+      SwimDisciplin selectedDisciplin = selectSwimDisciplin();
+      double time = Double.parseDouble(IO.readln("Indtast gennemført tid(sekunder): "));
+      LocalDate date = LocalDate.parse(IO.readln("Indtast datoen for konkurrencen(YYYY-MM-DD): "));
+      TrainingResult result = new TrainingResult(selectedDisciplin, time, date);
+      training.addTrainingResult(result);
+      saveCompetitionResults();
+    } else {
+      IO.println("Ingen medlemmer med det medlemsnummer.");
+    }
+  }
+
+  public void showTrainingResultTop5s() {
+    int memberID = Integer.parseInt(IO.readln("Indtast medlemmets nummer: "));
+    MemberCompetitive trainingMedlem = club.findCompetitiveMember(memberID);
+
+    if (trainingMedlem == null) {
+      IO.println("Ingen medlem med det medlemsnummer.");
+      return;
+    }
+    TrainingResultTop5 top5 = new TrainingResultTop5();
 
     IO.println("");
-  }
-}
+    IO.println("Top 5 for " + trainingMedlem.getName());
+    IO.println("");
 
+    for (SwimDisciplin disciplin : SwimDisciplin.values()) {
+      ArrayList<Double> times = top5.getTimes(trainingMedlem, disciplin);
+      ArrayList<Double> best = top5.getTop5(times);
+      printTrainingTop5(disciplin, best);
+    }
+  }
+
+  public void printTrainingTop5(SwimDisciplin disciplin, ArrayList<Double> times) {
+    IO.println("Top 5 i Træning " + disciplin);
+
+    if (times.isEmpty()) {
+      IO.println("Ingen resultater endnu");
+    }
+
+    for (int i = 0; i < times.size(); i++) {
+      int place = i + 1;
+      double time = times.get(i);
+      IO.println(place + ". " + time + " sekunder");
+
+      IO.println("");
+    }
+  }
+  }
 
 
