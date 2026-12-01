@@ -17,11 +17,5 @@ void main() {
     } catch (IOException e) {
         IO.println("Der skete en fejl: " + e.getLocalizedMessage());
     }
-
-    try {
-        loader.loadTrainingResults(Path.of("data/trainingResults.csv"), club);
-    } catch (IOException e) {
-        IO.println("Der skete en fejl: " + e.getLocalizedMessage());
-    }
     userInterface.run();
 }
