@@ -77,11 +77,13 @@ public class ClubTest {
         Member member1 = new Member(1323, "Per", LocalDate.of(2010, 2, 25), true);
         Member member2 = new Member(1223, "Jan", LocalDate.of(1960, 6, 4), false);
 
+        //Act
         member1.setPaid(true);
         member2.setPaid(false);
         club.addMember(member1);
         club.addMember(member2);
 
+        //Assert
         assertFalse(club.getUnpaidMembers().isEmpty());
     }
 
