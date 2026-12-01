@@ -31,7 +31,7 @@ public class LoginManagerTest {
         LoginManager loginManager = new LoginManager();
 
         //Act
-        boolean result = loginManager.loginTrainer("sergeanthartman", "privatejoker");
+        boolean result = loginManager.loginTrainer("toast", "toast123");
 
         //Assertion
         assertTrue(result);

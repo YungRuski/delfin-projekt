@@ -139,7 +139,7 @@ public class UserInterface {
       IO.println("Ingen medlemmer har betalt");
       return;
     }
-    IO.println("Betalte medlemmer");
+    IO.println("Betalte medlemmer:");
     for (var member : paidMembers) {
       IO.println(member.getName());
     }
