@@ -1,8 +1,8 @@
 public class LoginManager {
-    private final String chairmanUsername = "formand1337";
-    private final String chairmanPassword = "delfin5544";
-    private final String trainerUsername = "a";
-    private final String trainerPassword = "a";
+    private final String chairmanUsername = "formand";
+    private final String chairmanPassword = "formand123";
+    private final String trainerUsername = "toast";
+    private final String trainerPassword = "toast123";
     private final String kassererUsername = "Banan";
     private final String kassererPassword = "Banan123";
 
