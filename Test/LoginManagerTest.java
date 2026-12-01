@@ -9,7 +9,7 @@ public class LoginManagerTest {
         LoginManager loginManager = new LoginManager();
 
         //Act
-        boolean result = loginManager.loginChairman("formand1337", "delfin5544");
+        boolean result = loginManager.loginChairman("formand", "formand123");
 
         //Assert
         assertTrue(result);

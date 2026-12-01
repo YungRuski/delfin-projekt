@@ -227,13 +227,15 @@ public class UserInterface {
                 IO.println("2. Tilføj træning resultat");
                 IO.println("3. Få konkurrence top 5 pr disciplin");
                 IO.println("4. Få trænings top 5 pr disciplin ");
+                IO.println("5. Søg efter et medlems resultater ");
                 IO.println("0. Log ud");
-                int choice = readInt("Vælg 1, 2, 3, 4 eller 0: ");
+                int choice = readInt("Vælg 1, 2, 3, 4, 5 eller 0: ");
                 switch (choice) {
                     case 1 -> createCompetitionResult();
                     case 2 -> createTrainingResult();
                     case 3 -> showCompetitionTop5s();
                     case 4 -> showTrainingResultTop5s();
+                    case 5 -> searchMemberResults();
                     case 0 -> loggedIn = false;
                 }
             }
@@ -326,6 +328,47 @@ public class UserInterface {
             IO.println(place + ". " + time + " sekunder");
 
             IO.println("");
+        }
+    }
+
+    public void searchMemberResults() {
+        int memberID = readInt("Indtast medlemmets nummer: ");
+        MemberCompetitive member = club.findCompetitiveMember(memberID);
+
+        if(member == null) {
+            IO.println("Ingen konkurrencesvømmer med dette medlemsnummer.");
+        }
+
+        IO.println("");
+        IO.println("Resultater for: " + member.getName());
+        IO.println("Medlemsnummer: " + member.getMemberID());
+        IO.println("");
+
+        if(member.getCompetitionResults().isEmpty()) {
+            IO.println("Ingen konkurrenceresultater registreret.");
+        } else {
+            for(CompetitionResult result : member.getCompetitionResults()) {
+
+                IO.println("Disciplin: " + result.getDisciplin());
+                IO.println("Stævne: " + result.getCompetition());
+                IO.println("Placering: " + result.getPlacement());
+                IO.println("Tid: " + result.getTime() + " sekunder");
+                IO.println("Dato: " + result.getDate());
+                IO.println("---------------------------");
+            }
+        }
+        IO.println("");
+        IO.println("===== TRÆNINGSRESULTATER =====");
+
+        if(member.getTrainingResults().isEmpty()) {
+            IO.println("Ingen træningsresultater registreret.");
+        } else {
+            for(TrainingResult result : member.getTrainingResults()) {
+                IO.println("Disciplin: " + result.getDisciplin());
+                IO.println("Tid: " + result.getTime());
+                IO.println("Dato: " + result.getDate());
+                IO.println("--------------------------");
+            }
         }
     }
 
