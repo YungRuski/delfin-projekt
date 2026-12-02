@@ -301,21 +301,21 @@ public class UserInterface {
 
     public void showTrainingResultTop5s() {
         int memberID = readInt("Indtast medlemmets nummer: ");
-        MemberCompetitive trainingMedlem = club.findCompetitiveMember(memberID);
+        MemberCompetitive trainingMember = club.findCompetitiveMember(memberID);
 
-        if (trainingMedlem == null) {
+        if (trainingMember == null) {
             IO.println("Ingen medlem med det medlemsnummer.");
             return;
         }
         TrainingResultTop5 top5 = new TrainingResultTop5();
 
         IO.println("");
-        IO.println("Top 5 for " + trainingMedlem.getName());
+        IO.println("Top 5 for " + trainingMember.getName());
         IO.println("*******************");
         IO.println("");
 
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
-            ArrayList<Double> times = top5.getTimes(trainingMedlem, disciplin);
+            ArrayList<Double> times = top5.getTimes(trainingMember, disciplin);
             ArrayList<Double> best = top5.getTop5(times);
             printTrainingTop5(disciplin, best);
         }
@@ -443,12 +443,12 @@ public class UserInterface {
     public void showTeams() {
         IO.println("1. Alle junior (under 18år)");
         IO.println("2. Alle senior (over 18år)");
-        int hvilkenAlder = readInt("Vælg enten Junior eller Senior: ");
-        while (hvilkenAlder != 1 && hvilkenAlder != 2) {
-            hvilkenAlder = readInt("Tast 1 eller 2");
+        int inputAge = readInt("Vælg enten Junior eller Senior: ");
+        while (inputAge != 1 && inputAge != 2) {
+            inputAge = readInt("Tast 1 eller 2");
         }
         IO.println("");
-        if (hvilkenAlder == 1) {
+        if (inputAge == 1) {
             IO.println("Alle Juniorer i svømmeklubben");
             printTeam(club.getJuniorTeam());
         } else {
@@ -494,6 +494,7 @@ public class UserInterface {
             IO.println("Forkert brugernavn eller kodeord");
         }
     }
+
     public void searchMember() {
         int id = readInt("Indtast medlems ID: ");
         Member member = club.findMember(id);
@@ -504,6 +505,7 @@ public class UserInterface {
         }
         IO.println(member);
     }
+
     public void showAllMembers() {
         if (club.getMembers().isEmpty()) {
             IO.println("Der er ingen medlemmer");

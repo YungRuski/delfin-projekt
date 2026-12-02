@@ -45,5 +45,4 @@ public class MemberCompetitive extends Member {
   public String toString() {
     return super.toString().replace("Motionist", "Konkurrencesvømmer");
   }
-
 }

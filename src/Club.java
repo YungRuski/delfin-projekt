@@ -48,7 +48,6 @@ public class Club{
         return sum;
     }
 
-  // Finder konkurrencesvømmere
   public List<MemberCompetitive> getMemberCompetitive() {
     List<MemberCompetitive> result = new ArrayList<>();
     for (var member : members) {
