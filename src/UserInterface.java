@@ -25,8 +25,8 @@ public class UserInterface {
             switch (choice) {
                 case 1 -> chairmanLogin();
                 case 2 -> trainerLogin();
-                case 3 -> kassererLogin();
-                case 4 -> ledelseLogin();
+                case 3 -> tellerLogin();
+                case 4 -> managementLogin();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg. Indtast rigtig mulighed");
             }
@@ -69,11 +69,11 @@ public class UserInterface {
         }
     }
 
-    public void kassererLogin() {
+    public void tellerLogin() {
         IO.println("*******************");
         String username = IO.readln("Username: ");
         String password = IO.readln("Password: ");
-        if (loginManager.loginKasserer(username, password)) {
+        if (loginManager.loginTeller(username, password)) {
             boolean loggedIn = true;
             while (loggedIn) {
                 IO.println("1. Betalte medlemmer");
@@ -247,7 +247,6 @@ public class UserInterface {
             IO.println("Forkert brugernavn eller kodeord");
         }
     }
-    // public void ledelseLogin();
 
     public SwimDisciplin selectSwimDisciplin() {
         SwimDisciplin[] disciplinList = SwimDisciplin.values();
@@ -469,11 +468,11 @@ public class UserInterface {
         IO.println("");
     }
 
-    public void ledelseLogin() {
+    public void managementLogin() {
         IO.println("*******************");
         String username = IO.readln("Username: ");
         String password = IO.readln("Password: ");
-        if (loginManager.loginLedelse(username, password)) {
+        if (loginManager.loginManagement(username, password)) {
             boolean loggedIn = true;
             while (loggedIn) {
                 IO.println("1. Medlemsoplysninger");

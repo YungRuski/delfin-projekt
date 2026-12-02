@@ -3,10 +3,10 @@ public class LoginManager {
     private final String chairmanPassword = "formand123";
     private final String trainerUsername = "toast";
     private final String trainerPassword = "toast123";
-    private final String kassererUsername = "Banan";
-    private final String kassererPassword = "Banan123";
-    private final String ledelseUsername = "IownU";
-    private final String ledelsePassword = "Muhaha";
+    private final String tellerUsername = "banan";
+    private final String tellerPassword = "banan123";
+    private final String managementUsername = "spa";
+    private final String managementPassword = "spa123";
 
     public boolean loginChairman(String username, String password) {
         return username.equals(chairmanUsername) && password.equals(chairmanPassword);
@@ -16,10 +16,10 @@ public class LoginManager {
         return username.equals(trainerUsername) && password.equals(trainerPassword);
     }
 
-    public  boolean loginKasserer(String username, String password){
-        return username.equals(kassererUsername) && password.equals(kassererPassword);
+    public  boolean loginTeller(String username, String password){
+        return username.equals(tellerUsername) && password.equals(tellerPassword);
     }
-    public boolean loginLedelse(String username, String password){
-        return username.equals(ledelseUsername) && password.equals(ledelsePassword);
+    public boolean loginManagement(String username, String password){
+        return username.equals(managementUsername) && password.equals(managementPassword);
     }
 }

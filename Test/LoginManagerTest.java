@@ -76,38 +76,68 @@ public class LoginManagerTest {
     }
 
     @Test
-    public void testLoginKasserer() {
+    public void testLoginTeller() {
         //Arrange
         LoginManager loginManager = new LoginManager();
 
         //Act
-        boolean result = loginManager.loginKasserer("Banan", "Banan123");
+        boolean result = loginManager.loginTeller("banan", "banan123");
 
         //Assert
         assertTrue(result);
     }
 
     @Test
-    public void testLoginKassererWithWrongPassword() {
+    public void testLoginTellerWithWrongPassword() {
         //Arrange
         LoginManager loginManager = new LoginManager();
 
         //Act
-        boolean result = loginManager.loginKasserer("Banan", "forkertpassword");
+        boolean result = loginManager.loginTeller("Banan", "forkertpassword");
 
         //Assert
         assertFalse(result);
     }
 
     @Test
-    public void testLoginKassererWhenEverythingIsWrong() {
+    public void testLoginTellerWhenEverythingIsWrong() {
         //Arrange
         LoginManager loginManager = new LoginManager();
 
         //Act
-        boolean result = loginManager.loginKasserer("forkertbrugernavn", "forkertpassword");
+        boolean result = loginManager.loginTeller("forkertbrugernavn", "forkertpassword");
 
         //Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testLoginManagement(){
+        // Arrange
+        LoginManager loginManager = new LoginManager();
+        // Act
+        boolean result = loginManager.loginManagement("spa", "spa123");
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testLoginManagementWithWrongPassword(){
+        // Arrange
+        LoginManager loginManager = new LoginManager();
+        // Act
+        boolean result = loginManager.loginManagement("spa", "forkertPassword");
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testLoginManagementWithEverythingThingWrong(){
+        // Arrange
+        LoginManager loginManager = new LoginManager();
+        // Act
+        boolean result = loginManager.loginManagement("forkertBrugernavn", "forkertPassword");
+        // Assert
         assertFalse(result);
     }
 }
