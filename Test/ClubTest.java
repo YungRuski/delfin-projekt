@@ -1,9 +1,6 @@
 import org.junit.jupiter.api.Test;
-
-import javax.xml.transform.Result;
 import java.time.LocalDate;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ClubTest {
