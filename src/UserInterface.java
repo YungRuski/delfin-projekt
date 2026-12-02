@@ -26,6 +26,7 @@ public class UserInterface {
                 case 1 -> chairmanLogin();
                 case 2 -> trainerLogin();
                 case 3 -> kassererLogin();
+                case 4 -> ledelseLogin();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg. Indtast rigtig mulighed");
             }
@@ -38,6 +39,7 @@ public class UserInterface {
         IO.println("1. Formand menu");
         IO.println("2. Træner menu");
         IO.println("3. Kasserer menu");
+        IO.println(("4. Ledelse menu"));
         IO.println("0. Afslut");
         IO.println("*******************");
     }
@@ -223,12 +225,13 @@ public class UserInterface {
         if (loginManager.loginTrainer(username, password)) {
             boolean loggedIn = true;
             while (loggedIn) {
-                IO.println("1. Tilføj konkurrence resultat");
-                IO.println("2. Tilføj træning resultat");
-                IO.println("3. Få konkurrence top 5 pr disciplin");
+                IO.println("1. Tilføj konkurrence resultat ");
+                IO.println("2. Tilføj træning resultat ");
+                IO.println("3. Få konkurrence top 5 pr disciplin ");
                 IO.println("4. Få trænings top 5 pr disciplin ");
                 IO.println("5. Søg efter et medlems resultater ");
-                IO.println("0. Log ud");
+                IO.println("6. Find alle Junior eller alle Seniors ");
+                IO.println("0. Log ud ");
                 int choice = readInt("Vælg 1, 2, 3, 4, 5 eller 0: ");
                 switch (choice) {
                     case 1 -> createCompetitionResult();
@@ -236,6 +239,7 @@ public class UserInterface {
                     case 3 -> showCompetitionTop5s();
                     case 4 -> showTrainingResultTop5s();
                     case 5 -> searchMemberResults();
+                    case 6 -> showTeams();
                     case 0 -> loggedIn = false;
                 }
             }
@@ -243,6 +247,7 @@ public class UserInterface {
             IO.println("Forkert brugernavn eller kodeord");
         }
     }
+    // public void ledelseLogin();
 
     public SwimDisciplin selectSwimDisciplin() {
         SwimDisciplin[] disciplinList = SwimDisciplin.values();
@@ -269,6 +274,7 @@ public class UserInterface {
 
         IO.println("");
         IO.println("Top 5 for " + competitionMedlem.getName());
+        IO.println("*******************");
         IO.println("");
 
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
@@ -289,9 +295,9 @@ public class UserInterface {
             int place = i + 1;
             double time = times.get(i);
             IO.println(place + ". " + time + " sekunder");
-
-            IO.println("");
         }
+        IO.println("");
+        IO.println("*******************");
     }
 
     public void showTrainingResultTop5s() {
@@ -306,6 +312,7 @@ public class UserInterface {
 
         IO.println("");
         IO.println("Top 5 for " + trainingMedlem.getName());
+        IO.println("*******************");
         IO.println("");
 
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
@@ -326,16 +333,16 @@ public class UserInterface {
             int place = i + 1;
             double time = times.get(i);
             IO.println(place + ". " + time + " sekunder");
-
-            IO.println("");
         }
+        IO.println("");
+        IO.println("*******************");
     }
 
     public void searchMemberResults() {
         int memberID = readInt("Indtast medlemmets nummer: ");
         MemberCompetitive member = club.findCompetitiveMember(memberID);
 
-        if(member == null) {
+        if (member == null) {
             IO.println("Ingen konkurrencesvømmer med dette medlemsnummer.");
         }
 
@@ -344,10 +351,10 @@ public class UserInterface {
         IO.println("Medlemsnummer: " + member.getMemberID());
         IO.println("");
 
-        if(member.getCompetitionResults().isEmpty()) {
+        if (member.getCompetitionResults().isEmpty()) {
             IO.println("Ingen konkurrenceresultater registreret.");
         } else {
-            for(CompetitionResult result : member.getCompetitionResults()) {
+            for (CompetitionResult result : member.getCompetitionResults()) {
 
                 IO.println("Disciplin: " + result.getDisciplin());
                 IO.println("Stævne: " + result.getCompetition());
@@ -360,10 +367,10 @@ public class UserInterface {
         IO.println("");
         IO.println("===== TRÆNINGSRESULTATER =====");
 
-        if(member.getTrainingResults().isEmpty()) {
+        if (member.getTrainingResults().isEmpty()) {
             IO.println("Ingen træningsresultater registreret.");
         } else {
-            for(TrainingResult result : member.getTrainingResults()) {
+            for (TrainingResult result : member.getTrainingResults()) {
                 IO.println("Disciplin: " + result.getDisciplin());
                 IO.println("Tid: " + result.getTime());
                 IO.println("Dato: " + result.getDate());
@@ -431,6 +438,80 @@ public class UserInterface {
             } catch (DateTimeParseException e) {
                 IO.println("Tast en gyldig dato");
             }
+        }
+    }
+
+    public void showTeams() {
+        IO.println("1. Alle junior (under 18år)");
+        IO.println("2. Alle senior (over 18år)");
+        int hvilkenAlder = readInt("Vælg enten Junior eller Senior: ");
+        while (hvilkenAlder != 1 && hvilkenAlder != 2) {
+            hvilkenAlder = readInt("Tast 1 eller 2");
+        }
+        IO.println("");
+        if (hvilkenAlder == 1) {
+            IO.println("Alle Juniorer i svømmeklubben");
+            printTeam(club.getJuniorTeam());
+        } else {
+            IO.println(" Alle Seniorer i svømmeklubben");
+            printTeam(club.getSeniorTeam());
+        }
+    }
+
+    public void printTeam(List<MemberCompetitive> team) {
+        if (team.isEmpty()) {
+            IO.println("Ingen på dette hold - du har slettet alle medlemmerne");
+            return;
+        }
+        for (MemberCompetitive member : team) {
+            IO.println(member.getMemberID() + " - " + member.getName() + " (" + member.calculateAge(member.getDateOfBirth()) + " år)");
+        }
+        IO.println("");
+    }
+
+    public void ledelseLogin() {
+        IO.println("*******************");
+        String username = IO.readln("Username: ");
+        String password = IO.readln("Password: ");
+        if (loginManager.loginLedelse(username, password)) {
+            boolean loggedIn = true;
+            while (loggedIn) {
+                IO.println("1. Medlemsoplysninger");
+                IO.println("2. Vis alle Medlemmer");
+                IO.println("2. Kontigenter");
+                IO.println("3. Svømmeresultater");
+                IO.println("0. Log ud");
+                int choice = readInt("Vælg en handling fra menuen: ");
+                switch (choice) {
+                    case 1 -> searchMember();
+                    case 2 -> showAllMembers();
+                    case 3 -> showPaidMembers();
+                    case 4 -> showCompetitionTop5s();
+                    case 0 -> loggedIn = false;
+                    default -> IO.println("Vælg et gyldigt tal fra menuen");
+                }
+            }
+        } else {
+            IO.println("Forkert brugernavn eller kodeord");
+        }
+    }
+    public void searchMember() {
+        int id = readInt("Indtast medlems ID: ");
+        Member member = club.findMember(id);
+
+        if (member == null) {
+            IO.println("Intet medlem med det ID");
+            return;
+        }
+        IO.println(member);
+    }
+    public void showAllMembers() {
+        if (club.getMembers().isEmpty()) {
+            IO.println("Der er ingen medlemmer");
+            return;
+        }
+        for (Member member : club.getMembers()) {
+            IO.println(member);
         }
     }
 }
