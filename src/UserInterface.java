@@ -39,7 +39,7 @@ public class UserInterface {
         IO.println("1. Formand menu");
         IO.println("2. Træner menu");
         IO.println("3. Kasserer menu");
-        IO.println(("4. Ledelse menu"));
+        IO.println("4. Ledelse menu");
         IO.println("0. Afslut");
         IO.println("---------------------------");
     }
@@ -79,7 +79,7 @@ public class UserInterface {
                 IO.println("1. Betalte medlemmer");
                 IO.println("2. Medlemmer i restance");
                 IO.println("3. Forventet kontigent");
-                IO.println("4. Registre betaling");
+                IO.println("4. Registrer betaling");
                 IO.println("0. Log ud");
                 int choice = readInt("Vælg oversigt: ");
                 switch (choice) {
@@ -104,7 +104,7 @@ public class UserInterface {
                 continue;
             }
             if (club.memberIdExists(memberID)) {
-                IO.println("Medlemsnummeret eksistere allerede, prøv igen.");
+                IO.println("Medlemsnummeret eksisterer allerede, prøv igen.");
                 continue;
             }
             return memberID;
@@ -146,7 +146,7 @@ public class UserInterface {
             IO.println("Ingen medlemmer har betalt");
             return;
         }
-        IO.println("Betalte medlemmer");
+        IO.println("Betalte medlemmer: ");
         for (var member : paidMembers) {
             IO.println(member.getName());
         }
@@ -193,7 +193,7 @@ public class UserInterface {
                 2. Passiv \n""");
         boolean isActive;
         while (statusChoice != 1 && statusChoice != 2) {
-            statusChoice = readInt("Tast gyldigt indput");
+            statusChoice = readInt("Tast gyldigt input");
         }
         if (statusChoice == 1) {
             isActive = true;
@@ -227,8 +227,8 @@ public class UserInterface {
             while (loggedIn) {
                 IO.println("1. Tilføj konkurrence resultat ");
                 IO.println("2. Tilføj træning resultat ");
-                IO.println("3. Få konkurrence top 5 pr disciplin ");
-                IO.println("4. Få trænings top 5 pr disciplin ");
+                IO.println("3. Få konkurrence top 5 pr. disciplin ");
+                IO.println("4. Få trænings top 5 pr. disciplin ");
                 IO.println("5. Søg efter et medlems resultater ");
                 IO.println("6. Find alle Junior eller alle Seniors ");
                 IO.println("0. Log ud ");
@@ -476,9 +476,9 @@ public class UserInterface {
             boolean loggedIn = true;
             while (loggedIn) {
                 IO.println("1. Medlemsoplysninger");
-                IO.println("2. Vis alle Medlemmer");
-                IO.println("2. Kontigenter");
-                IO.println("3. Svømmeresultater");
+                IO.println("2. Vis alle medlemmer");
+                IO.println("3. Kontigenter");
+                IO.println("4. Svømmeresultater");
                 IO.println("0. Log ud");
                 int choice = readInt("Vælg en handling fra menuen: ");
                 switch (choice) {
