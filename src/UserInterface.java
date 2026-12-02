@@ -477,20 +477,41 @@ public class UserInterface {
             boolean loggedIn = true;
             while (loggedIn) {
                 IO.println("1. Medlemsoplysninger");
+                IO.println("2. Vis alle Medlemmer");
                 IO.println("2. Kontigenter");
                 IO.println("3. Svømmeresultater");
                 IO.println("0. Log ud");
                 int choice = readInt("Vælg en handling fra menuen: ");
                 switch (choice) {
-                    case 1 -> showAllMembers();
-                    case 2 -> showPaidMembers();
-                    case 3 -> showCompetitionTop5s();
+                    case 1 -> searchMember();
+                    case 2 -> showAllMembers();
+                    case 3 -> showPaidMembers();
+                    case 4 -> showCompetitionTop5s();
                     case 0 -> loggedIn = false;
                     default -> IO.println("Vælg et gyldigt tal fra menuen");
                 }
             }
         } else {
             IO.println("Forkert brugernavn eller kodeord");
+        }
+    }
+    public void searchMember() {
+        int id = readInt("Indtast medlems ID: ");
+        Member member = club.findMember(id);
+
+        if (member == null) {
+            IO.println("Intet medlem med det ID");
+            return;
+        }
+        IO.println(member);
+    }
+    public void showAllMembers() {
+        if (club.getMembers().isEmpty()) {
+            IO.println("Der er ingen medlemmer");
+            return;
+        }
+        for (Member member : club.getMembers()) {
+            IO.println(member);
         }
     }
 }
