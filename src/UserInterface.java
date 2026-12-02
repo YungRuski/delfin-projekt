@@ -34,18 +34,18 @@ public class UserInterface {
     }
 
     public void showMenu() {
-        IO.println("*******************");
+        IO.println("---------------------------");
         IO.println("Vælg en menu: ");
         IO.println("1. Formand menu");
         IO.println("2. Træner menu");
         IO.println("3. Kasserer menu");
         IO.println(("4. Ledelse menu"));
         IO.println("0. Afslut");
-        IO.println("*******************");
+        IO.println("---------------------------");
     }
 
     public void chairmanLogin() {
-        IO.println("*******************");
+        IO.println("---------------------------");
         String username = IO.readln("Username: ");
         String password = IO.readln("Password: ");
         if (loginManager.loginChairman(username, password)) {
@@ -70,7 +70,7 @@ public class UserInterface {
     }
 
     public void tellerLogin() {
-        IO.println("*******************");
+        IO.println("---------------------------");
         String username = IO.readln("Username: ");
         String password = IO.readln("Password: ");
         if (loginManager.loginTeller(username, password)) {
@@ -219,7 +219,7 @@ public class UserInterface {
     }
 
     public void trainerLogin() {
-        IO.println("*******************");
+        IO.println("---------------------------");
         String username = IO.readln("Username: ");
         String password = IO.readln("Password: ");
         if (loginManager.loginTrainer(username, password)) {
@@ -273,7 +273,7 @@ public class UserInterface {
 
         IO.println("");
         IO.println("Top 5 for " + competitionMedlem.getName());
-        IO.println("*******************");
+        IO.println("---------------------------");
         IO.println("");
 
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
@@ -296,7 +296,7 @@ public class UserInterface {
             IO.println(place + ". " + time + " sekunder");
         }
         IO.println("");
-        IO.println("*******************");
+        IO.println("---------------------------");
     }
 
     public void showTrainingResultTop5s() {
@@ -311,7 +311,7 @@ public class UserInterface {
 
         IO.println("");
         IO.println("Top 5 for " + trainingMember.getName());
-        IO.println("*******************");
+        IO.println("---------------------------");
         IO.println("");
 
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
@@ -334,7 +334,7 @@ public class UserInterface {
             IO.println(place + ". " + time + " sekunder");
         }
         IO.println("");
-        IO.println("*******************");
+        IO.println("---------------------------");
     }
 
     public void searchMemberResults() {
@@ -469,7 +469,7 @@ public class UserInterface {
     }
 
     public void managementLogin() {
-        IO.println("*******************");
+        IO.println("---------------------------");
         String username = IO.readln("Username: ");
         String password = IO.readln("Password: ");
         if (loginManager.loginManagement(username, password)) {
