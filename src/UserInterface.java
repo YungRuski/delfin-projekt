@@ -231,7 +231,7 @@ public class UserInterface {
                 IO.println("4. Få trænings top 5 pr. disciplin ");
                 IO.println("5. Søg efter et medlems resultater ");
                 IO.println("6. Find alle Junior eller alle Seniors ");
-                IO.println("7. Find top 5 medlemmer");
+                IO.println("7. Find top 5 junior og senior hold");
                 IO.println("0. Log ud ");
                 int choice = readInt("Vælg 1, 2, 3, 4, 5, 6, 7 eller 0: ");
                 switch (choice) {
