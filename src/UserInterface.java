@@ -231,8 +231,9 @@ public class UserInterface {
                 IO.println("4. Få trænings top 5 pr. disciplin ");
                 IO.println("5. Søg efter et medlems resultater ");
                 IO.println("6. Find alle Junior eller alle Seniors ");
+                IO.println("7. Find top 5 medlemmer");
                 IO.println("0. Log ud ");
-                int choice = readInt("Vælg 1, 2, 3, 4, 5 eller 0: ");
+                int choice = readInt("Vælg 1, 2, 3, 4, 5, 6, 7 eller 0: ");
                 switch (choice) {
                     case 1 -> createCompetitionResult();
                     case 2 -> createTrainingResult();
@@ -240,6 +241,7 @@ public class UserInterface {
                     case 4 -> showTrainingResultTop5s();
                     case 5 -> searchMemberResults();
                     case 6 -> showTeams();
+                    case 7 -> showTop5Hold();
                     case 0 -> loggedIn = false;
                 }
             }
@@ -514,6 +516,58 @@ public class UserInterface {
         for (Member member : club.getMembers()) {
             IO.println(member);
         }
+    }
+
+    public void showTop5Hold() {
+        IO.println("");
+        IO.println("Sejeste af Juniorer ");
+        printTop5Hold(club.getJuniorTeam());
+
+        IO.println("");
+        IO.println("Vindere af Seniorer ");
+        printTop5Hold(club.getSeniorTeam());
+    }
+
+    public void printTop5Hold(List<MemberCompetitive> hold) {
+        ArrayList<BedsteTid> bestTid = null;
+        for (SwimDisciplin disciplin : SwimDisciplin.values()) {
+            IO.println("");
+            IO.println("De bedste i " + disciplin);
+            IO.println("");
+
+            bestTid = getBestTid(hold, disciplin);
+            bestTid.sort((a, b) -> Double.compare(a.getTime(), b.getTime()));
+
+            if (bestTid.isEmpty()) ;
+        }
+        for (int i = 0; i < bestTid.size() && i < 5; i++) {
+            BedsteTid entry = bestTid.get(i);
+            IO.println((i + 1) + ", " + entry.getPerson().getName() + " - " + entry.getTime() + " sekunder");
+        }
+        IO.println("");
+    }
+
+    public ArrayList<BedsteTid> getBestTid(List<MemberCompetitive> team, SwimDisciplin disciplin) {
+        ArrayList<BedsteTid> bestTid = new ArrayList<>();
+
+        for (MemberCompetitive person : team) {
+            boolean foundTime = false;
+            double best = 0;
+
+            for (CompetitionResult result : person.getCompetitionResults()) {
+                if (result.getDisciplin() == disciplin) {
+                    if (!foundTime || result.getTime() < best) {
+                        best = result.getTime();
+                        foundTime = true;
+                    }
+                }
+            }
+            if (foundTime) {
+                bestTid.add(new BedsteTid(person, best));
+            }
+        }
+        return bestTid;
+
     }
 }
 
