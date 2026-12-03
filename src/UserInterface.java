@@ -241,7 +241,7 @@ public class UserInterface {
                     case 4 -> showTrainingResultTop5s();
                     case 5 -> searchMemberResults();
                     case 6 -> showTeams();
-                    case 7 -> showTop5Hold();
+                    case 7 -> showTop5Teams();
                     case 0 -> loggedIn = false;
                 }
             }
@@ -518,37 +518,37 @@ public class UserInterface {
         }
     }
 
-    public void showTop5Hold() {
+    public void showTop5Teams() {
         IO.println("");
         IO.println("Sejeste af Juniorer ");
-        printTop5Hold(club.getJuniorTeam());
+        printTop5Teams(club.getJuniorTeam());
 
         IO.println("");
         IO.println("Vindere af Seniorer ");
-        printTop5Hold(club.getSeniorTeam());
+        printTop5Teams(club.getSeniorTeam());
     }
 
-    public void printTop5Hold(List<MemberCompetitive> hold) {
-        ArrayList<BedsteTid> bestTid = null;
+    public void printTop5Teams(List<MemberCompetitive> team) {
+        ArrayList<BestTime> bestTime = null;
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
             IO.println("");
             IO.println("De bedste i " + disciplin);
             IO.println("");
 
-            bestTid = getBestTid(hold, disciplin);
-            bestTid.sort((a, b) -> Double.compare(a.getTime(), b.getTime()));
+            bestTime = getBestTime(team, disciplin);
+            bestTime.sort((a, b) -> Double.compare(a.getTime(), b.getTime()));
 
-            if (bestTid.isEmpty()) ;
+            if (bestTime.isEmpty()) ;
         }
-        for (int i = 0; i < bestTid.size() && i < 5; i++) {
-            BedsteTid entry = bestTid.get(i);
+        for (int i = 0; i < bestTime.size() && i < 5; i++) {
+            BestTime entry = bestTime.get(i);
             IO.println((i + 1) + ", " + entry.getPerson().getName() + " - " + entry.getTime() + " sekunder");
         }
         IO.println("");
     }
 
-    public ArrayList<BedsteTid> getBestTid(List<MemberCompetitive> team, SwimDisciplin disciplin) {
-        ArrayList<BedsteTid> bestTid = new ArrayList<>();
+    public ArrayList<BestTime> getBestTime(List<MemberCompetitive> team, SwimDisciplin disciplin) {
+        ArrayList<BestTime> bestTime = new ArrayList<>();
 
         for (MemberCompetitive person : team) {
             boolean foundTime = false;
@@ -563,11 +563,10 @@ public class UserInterface {
                 }
             }
             if (foundTime) {
-                bestTid.add(new BedsteTid(person, best));
+                bestTime.add(new BestTime(person, best));
             }
         }
-        return bestTid;
-
+        return bestTime;
     }
 }
 

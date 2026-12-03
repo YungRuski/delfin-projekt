@@ -1,8 +1,8 @@
-public class BedsteTid {
+public class BestTime {
     private MemberCompetitive person;
     private double time;
 
-    public BedsteTid(MemberCompetitive person, double time) {
+    public BestTime(MemberCompetitive person, double time) {
         this.person = person;
         this.time = time;
     }
