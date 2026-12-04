@@ -264,9 +264,9 @@ public class UserInterface {
 
     public void showCompetitionTop5s() {
         int memberID = readInt("Indtast medlemmets nummer: ");
-        MemberCompetitive competitionMedlem = club.findCompetitiveMember(memberID);
+        MemberCompetitive competitionMember = club.findCompetitiveMember(memberID);
 
-        if (competitionMedlem == null) {
+        if (competitionMember == null) {
             IO.println("Ingen konkurrencesvømmer med det medlemsnummer.");
             return;
         }
@@ -274,12 +274,12 @@ public class UserInterface {
         CompetitionResultTop5 top5 = new CompetitionResultTop5();
 
         IO.println("");
-        IO.println("Top 5 for " + competitionMedlem.getName());
+        IO.println("Top 5 for " + competitionMember.getName());
         IO.println("---------------------------");
         IO.println("");
 
         for (SwimDisciplin disciplin : SwimDisciplin.values()) {
-            ArrayList<Double> times = top5.getTimes(competitionMedlem, disciplin);
+            ArrayList<Double> times = top5.getTimes(competitionMember, disciplin);
             ArrayList<Double> best = top5.getTop5(times);
             printCompetitionTop5(disciplin, best);
         }
