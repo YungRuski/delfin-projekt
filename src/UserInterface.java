@@ -3,6 +3,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class UserInterface {
@@ -225,13 +226,14 @@ public class UserInterface {
         if (loginManager.loginTrainer(username, password)) {
             boolean loggedIn = true;
             while (loggedIn) {
+                IO.println("---------------------------");
                 IO.println("1. Tilføj konkurrence resultat ");
                 IO.println("2. Tilføj træning resultat ");
                 IO.println("3. Få konkurrence top 5 pr. disciplin ");
                 IO.println("4. Få trænings top 5 pr. disciplin ");
                 IO.println("5. Søg efter et medlems resultater ");
                 IO.println("6. Find alle Junior eller alle Seniors ");
-                IO.println("7. Find top 5 junior og senior hold");
+                IO.println("7. Top 5 træningstider - Junior og Senior konkurrencehold");
                 IO.println("0. Log ud ");
                 int choice = readInt("Vælg 1, 2, 3, 4, 5, 6, 7 eller 0: ");
                 switch (choice) {
@@ -303,7 +305,7 @@ public class UserInterface {
 
     public void showTrainingResultTop5s() {
         int memberID = readInt("Indtast medlemmets nummer: ");
-        MemberCompetitive trainingMember = club.findCompetitiveMember(memberID);
+        Member trainingMember = club.findMember(memberID);
 
         if (trainingMember == null) {
             IO.println("Ingen medlem med det medlemsnummer.");
@@ -341,10 +343,11 @@ public class UserInterface {
 
     public void searchMemberResults() {
         int memberID = readInt("Indtast medlemmets nummer: ");
-        MemberCompetitive member = club.findCompetitiveMember(memberID);
+        Member member = club.findMember(memberID);
 
         if (member == null) {
             IO.println("Ingen konkurrencesvømmer med dette medlemsnummer.");
+            return;
         }
 
         IO.println("");
@@ -352,20 +355,22 @@ public class UserInterface {
         IO.println("Medlemsnummer: " + member.getMemberID());
         IO.println("");
 
-        if (member.getCompetitionResults().isEmpty()) {
-            IO.println("Ingen konkurrenceresultater registreret.");
-        } else {
-            for (CompetitionResult result : member.getCompetitionResults()) {
-
-                IO.println("Disciplin: " + result.getDisciplin());
-                IO.println("Stævne: " + result.getCompetition());
-                IO.println("Placering: " + result.getPlacement());
-                IO.println("Tid: " + result.getTime() + " sekunder");
-                IO.println("Dato: " + result.getDate());
-                IO.println("---------------------------");
+        if (member instanceof MemberCompetitive competitive) {
+            IO.println("--- Konkurrence resultater ---");
+            if (competitive.getCompetitionResults().isEmpty()) {
+                IO.println("Ingen konkurrenceresultater registreret.");
+            } else {
+                for (CompetitionResult result : competitive.getCompetitionResults()) {
+                    IO.println("Disciplin: " + result.getDisciplin());
+                    IO.println("Stævne: " + result.getCompetition());
+                    IO.println("Placering: " + result.getPlacement());
+                    IO.println("Tid: " + result.getTime() + " sekunder");
+                    IO.println("Dato: " + result.getDate());
+                    IO.println("---------------------------");
+                }
             }
+            IO.println("");
         }
-        IO.println("");
         IO.println("===== TRÆNINGSRESULTATER =====");
 
         if (member.getTrainingResults().isEmpty()) {
@@ -378,6 +383,7 @@ public class UserInterface {
                 IO.println("--------------------------");
             }
         }
+        IO.println("");
     }
 
     public void createCompetitionResult() {
@@ -399,7 +405,7 @@ public class UserInterface {
 
     public void createTrainingResult() {
         int memberID = readInt("Indtast medlemmets nummer: ");
-        MemberCompetitive competitive = club.findCompetitiveMember(memberID);
+        Member competitive = club.findMember(memberID);
         if (competitive != null) {
             SwimDisciplin selectedDisciplin = selectSwimDisciplin();
             double time = readDouble("Indtast gennemført tid(sekunder): ");
@@ -464,7 +470,9 @@ public class UserInterface {
             IO.println("Ingen på dette hold - du har slettet alle medlemmerne");
             return;
         }
-        for (Member member : team) {
+        List<Member> sorted = new ArrayList<>(team);
+        sorted.sort(Comparator.comparing(Member::getName, String.CASE_INSENSITIVE_ORDER));
+        for (Member member : sorted) {
             String type = (member instanceof MemberCompetitive) ? "Konkurrence" : "Motionist";
             IO.println(member.getMemberID() + " - " + member.getName() + " (" + member.calculateAge(member.getDateOfBirth()) + " år, " + type + ")");
         }
@@ -539,13 +547,16 @@ public class UserInterface {
             bestTime = getBestTime(team, disciplin);
             bestTime.sort((a, b) -> Double.compare(a.getTime(), b.getTime()));
 
-            if (bestTime.isEmpty()) ;
+            if (bestTime.isEmpty()) {
+                IO.println("Ingen resultater endnu");
+            }
+
+            for (int i = 0; i < bestTime.size() && i < 5; i++) {
+                BestTime entry = bestTime.get(i);
+                IO.println((i + 1) + ", " + entry.getPerson().getName() + " - " + entry.getTime() + " sekunder");
+            }
+            IO.println("---------------------------");
         }
-        for (int i = 0; i < bestTime.size() && i < 5; i++) {
-            BestTime entry = bestTime.get(i);
-            IO.println((i + 1) + ", " + entry.getPerson().getName() + " - " + entry.getTime() + " sekunder");
-        }
-        IO.println("");
     }
 
     public ArrayList<BestTime> getBestTime(List<MemberCompetitive> team, SwimDisciplin disciplin) {

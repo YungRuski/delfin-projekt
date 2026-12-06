@@ -3,7 +3,7 @@ import java.util.Collections;
 
 public class TrainingResultTop5 {
 
-    public ArrayList<Double> getTimes(MemberCompetitive memberID, SwimDisciplin disciplin) {
+    public ArrayList<Double> getTimes(Member memberID, SwimDisciplin disciplin) {
         ArrayList<Double> times = new ArrayList<>();
 
         for (TrainingResult result : memberID.getTrainingResults()) {

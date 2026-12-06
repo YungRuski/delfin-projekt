@@ -47,9 +47,9 @@ public class ClubLoader {
                 String[] tokens = line.split(",");
                 int memberID = Integer.parseInt(tokens[0]);
                 for (Member member : club.getMembers()) {
-                    if (member instanceof MemberCompetitive training && member.getMemberID() == memberID) {
+                    if (member.getMemberID() == memberID) {
                         TrainingResult result = mapper.fromTrainingCsv(line);
-                        training.addTrainingResult(result);
+                        member.addTrainingResult(result);
                     }
                 }
             }

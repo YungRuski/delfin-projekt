@@ -36,13 +36,11 @@ public class ClubSaver {
     public void saveTrainingResults(List<Member> members, Path path) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             for (Member member : members) {
-                if(member instanceof MemberCompetitive competitive) {
-                    for (TrainingResult result : competitive.getTrainingResults()) {
-                        writer.write(mapper.toTrainingCsv(result, competitive.getMemberID()));
+                    for (TrainingResult result : member.getTrainingResults()) {
+                        writer.write(mapper.toTrainingCsv(result, member.getMemberID()));
                         writer.write("\n");
                     }
                 }
             }
         }
     }
-}

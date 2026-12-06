@@ -1,5 +1,7 @@
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Member {
 
@@ -8,12 +10,14 @@ public class Member {
   private LocalDate dateOfBirth;
   private boolean memberStatus;
   private boolean hasPaid;
+  private final List<TrainingResult> trainingResults;
 
   public Member(int memberID, String name, LocalDate dateOfBirth, boolean memberStatus) {
     this.memberID = memberID;
     this.name = name;
     this.dateOfBirth = dateOfBirth;
     this.memberStatus = memberStatus;
+    this.trainingResults = new ArrayList<>();
   }
 
   public String getName() {
@@ -52,6 +56,13 @@ public class Member {
     } else {
       return 1600;
     }
+  }
+  public void addTrainingResult(TrainingResult trainingResult) {
+    trainingResults.add(trainingResult);
+  }
+
+  public List<TrainingResult> getTrainingResults() {
+    return trainingResults;
   }
 
   public boolean isJunior() {

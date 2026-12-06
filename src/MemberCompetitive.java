@@ -5,13 +5,12 @@ import java.util.List;
 public class MemberCompetitive extends Member {
 
   private List<CompetitionResult> competitionResults;
-  private List<TrainingResult> trainingResults;
+
   private List<SwimDisciplin> disciplins;
 
   public MemberCompetitive(int memberID, String name, LocalDate dateOfBirth) {
     super(memberID, name, dateOfBirth, true);
     this.competitionResults = new ArrayList<>();
-    this.trainingResults = new ArrayList<>();
     this.disciplins = new ArrayList<>();
   }
 
@@ -20,14 +19,6 @@ public class MemberCompetitive extends Member {
   }
   public List<CompetitionResult> getCompetitionResults() {
     return competitionResults;
-  }
-
-  public void addTrainingResult(TrainingResult trainingResult) {
-    trainingResults.add(trainingResult);
-  }
-
-  public List<TrainingResult> getTrainingResults() {
-    return trainingResults;
   }
 
   public void addDisciplin(SwimDisciplin disciplin) {
