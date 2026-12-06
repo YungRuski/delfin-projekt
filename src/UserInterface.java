@@ -452,20 +452,21 @@ public class UserInterface {
         IO.println("");
         if (inputAge == 1) {
             IO.println("Alle Juniorer i svømmeklubben");
-            printTeam(club.getJuniorTeam());
+            printTeam(club.getAllJuniors());
         } else {
             IO.println(" Alle Seniorer i svømmeklubben");
-            printTeam(club.getSeniorTeam());
+            printTeam(club.getAllSeniors());
         }
     }
 
-    public void printTeam(List<MemberCompetitive> team) {
+    public void printTeam(List<Member> team) {
         if (team.isEmpty()) {
             IO.println("Ingen på dette hold - du har slettet alle medlemmerne");
             return;
         }
-        for (MemberCompetitive member : team) {
-            IO.println(member.getMemberID() + " - " + member.getName() + " (" + member.calculateAge(member.getDateOfBirth()) + " år)");
+        for (Member member : team) {
+            String type = (member instanceof MemberCompetitive) ? "Konkurrence" : "Motionist";
+            IO.println(member.getMemberID() + " - " + member.getName() + " (" + member.calculateAge(member.getDateOfBirth()) + " år, " + type + ")");
         }
         IO.println("");
     }
@@ -520,11 +521,11 @@ public class UserInterface {
 
     public void showTop5Teams() {
         IO.println("");
-        IO.println("Sejeste af Juniorer ");
+        IO.println("Toppen af Juniorer ");
         printTop5Teams(club.getJuniorTeam());
 
         IO.println("");
-        IO.println("Vindere af Seniorer ");
+        IO.println("Toppen af Seniorer ");
         printTop5Teams(club.getSeniorTeam());
     }
 

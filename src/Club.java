@@ -67,6 +67,15 @@ public class Club{
         }
         return result;
     }
+    public List<Member> getAllJuniors() {
+        List<Member> result = new ArrayList<>();
+        for (Member member : members) {
+            if (member.isJunior()) {
+                result.add(member);
+            }
+        }
+        return result;
+    }
 
     public List<MemberCompetitive> getSeniorTeam() {
         List<MemberCompetitive> result = new ArrayList<>();
@@ -77,6 +86,17 @@ public class Club{
         }
         return result;
     }
+
+    public List<Member> getAllSeniors() {
+        List<Member> result = new ArrayList<>();
+        for (Member member : members) {
+            if (member.isSenior()) {
+                result.add(member);
+            }
+        }
+        return result;
+    }
+
 
     public MemberCompetitive findCompetitiveMember(int memberID) {
         for (MemberCompetitive competitive : getMemberCompetitive()) {
