@@ -4,12 +4,10 @@ import java.text.Collator;
 import java.util.Comparator;
 import java.util.Locale;
 
-
-
 public class Club {
     private static final Collator DANISH = Collator.getInstance(Locale.of("dk", "DK"));
     private static final Comparator<Member> BY_NAME = Comparator.comparing(Member::getName, DANISH);
-    private List<Member> members;
+    private final List<Member> members;
 
     public Club() {
         this.members = new ArrayList<>();
