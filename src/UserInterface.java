@@ -295,7 +295,6 @@ public class UserInterface {
         if (times.isEmpty()) {
             IO.println("Ingen resultater endnu");
         }
-
         for (int i = 0; i < times.size(); i++) {
             int place = i + 1;
             double time = times.get(i);
@@ -333,7 +332,6 @@ public class UserInterface {
         if (times.isEmpty()) {
             IO.println("Ingen resultater endnu");
         }
-
         for (int i = 0; i < times.size(); i++) {
             int place = i + 1;
             double time = times.get(i);

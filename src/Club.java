@@ -13,7 +13,6 @@ public class Club {
         this.members = new ArrayList<>();
     }
 
-
     public List<Member> getMembers() {
         return members;
     }
@@ -26,7 +25,6 @@ public class Club {
         return true;
     }
 
-    //Eventuelt refactor med en metode som finder et member objekt.
     public boolean removeMember(int memberID) {
         for (Member member : members) {
             if (member.getMemberID() == memberID) {

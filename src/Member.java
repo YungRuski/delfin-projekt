@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Member {
-
   private int memberID;
   private String name;
   private LocalDate dateOfBirth;
@@ -57,6 +56,7 @@ public class Member {
       return 1600;
     }
   }
+
   public void addTrainingResult(TrainingResult trainingResult) {
     trainingResults.add(trainingResult);
   }

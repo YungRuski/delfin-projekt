@@ -3,9 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MemberCompetitive extends Member {
-
   private List<CompetitionResult> competitionResults;
-
   private List<SwimDisciplin> disciplins;
 
   public MemberCompetitive(int memberID, String name, LocalDate dateOfBirth) {

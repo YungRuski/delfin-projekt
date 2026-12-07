@@ -19,6 +19,7 @@ public class LoginManager {
     public  boolean loginTeller(String username, String password){
         return username.equals(tellerUsername) && password.equals(tellerPassword);
     }
+
     public boolean loginManagement(String username, String password){
         return username.equals(managementUsername) && password.equals(managementPassword);
     }

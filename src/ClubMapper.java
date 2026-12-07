@@ -50,6 +50,7 @@ public class ClubMapper {
         return memberID + delimiter + results.getDisciplin() + delimiter + results.getTime() +
                 delimiter + results.getDate();
     }
+
     public TrainingResult fromTrainingCsv(String line) {
         String[] tokens = line.split(delimiter);
         SwimDisciplin disciplin = SwimDisciplin.valueOf(tokens[1]);
