@@ -1,12 +1,20 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.text.Collator;
+import java.util.Comparator;
+import java.util.Locale;
 
-public class Club{
-  private List<Member> members;
+
+
+public class Club {
+    private static final Collator DANISH = Collator.getInstance(Locale.of("dk", "DK"));
+    private static final Comparator<Member> BY_NAME = Comparator.comparing(Member::getName, DANISH);
+    private List<Member> members;
 
     public Club() {
         this.members = new ArrayList<>();
     }
+
 
     public List<Member> getMembers() {
         return members;
@@ -48,15 +56,15 @@ public class Club{
         return sum;
     }
 
-  public List<MemberCompetitive> getMemberCompetitive() {
-    List<MemberCompetitive> result = new ArrayList<>();
-    for (var member : members) {
-      if (member instanceof MemberCompetitive competitive) {
-        result.add(competitive);
-      }
+    public List<MemberCompetitive> getMemberCompetitive() {
+        List<MemberCompetitive> result = new ArrayList<>();
+        for (var member : members) {
+            if (member instanceof MemberCompetitive competitive) {
+                result.add(competitive);
+            }
+        }
+        return sortByName(result);
     }
-    return result;
-  }
 
     public List<MemberCompetitive> getJuniorTeam() {
         List<MemberCompetitive> result = new ArrayList<>();
@@ -65,8 +73,9 @@ public class Club{
                 result.add(swimmer);
             }
         }
-        return result;
+        return sortByName(result);
     }
+
     public List<Member> getAllJuniors() {
         List<Member> result = new ArrayList<>();
         for (Member member : members) {
@@ -74,7 +83,7 @@ public class Club{
                 result.add(member);
             }
         }
-        return result;
+        return sortByName(result);
     }
 
     public List<MemberCompetitive> getSeniorTeam() {
@@ -84,7 +93,7 @@ public class Club{
                 result.add(swimmer);
             }
         }
-        return result;
+        return sortByName(result);
     }
 
     public List<Member> getAllSeniors() {
@@ -94,7 +103,7 @@ public class Club{
                 result.add(member);
             }
         }
-        return result;
+        return sortByName(result);
     }
 
 
@@ -109,30 +118,39 @@ public class Club{
 
     public Member findMember(int memberID) {
         for (Member member : getMembers()) {
-            if(member.getMemberID() == memberID) {
+            if (member.getMemberID() == memberID) {
                 return member;
             }
         }
         return null;
     }
 
-    public List<Member> getPaidMembers(){
-      List<Member> result = new ArrayList<>();
-      for (var member : members){
-        if(member.hasPaid()){
-          result.add(member);
+    public List<Member> getPaidMembers() {
+        List<Member> result = new ArrayList<>();
+        for (var member : members) {
+            if (member.hasPaid()) {
+                result.add(member);
+            }
         }
-      }
-      return result;
+        return sortByName(result);
     }
 
-    public List<Member> getUnpaidMembers(){
-      List<Member> result = new ArrayList<>();
-      for (var member : members){
-        if(!member.hasPaid()){
-          result.add(member);
+    public List<Member> getUnpaidMembers() {
+        List<Member> result = new ArrayList<>();
+        for (var member : members) {
+            if (!member.hasPaid()) {
+                result.add(member);
+            }
         }
-      }
-      return result;
+        return sortByName(result);
+    }
+
+    private <N extends Member> List<N> sortByName(List<N> list) {
+        list.sort(BY_NAME);
+        return list;
+    }
+
+    public List<Member> getMemberSortedByName() {
+        return sortByName(new ArrayList<>(members));
     }
 }

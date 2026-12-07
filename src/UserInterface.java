@@ -1,10 +1,12 @@
 import java.io.IOException;
 import java.nio.file.Path;
+import java.text.Collator;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 public class UserInterface {
     private Club club;
@@ -470,8 +472,9 @@ public class UserInterface {
             IO.println("Ingen på dette hold - du har slettet alle medlemmerne");
             return;
         }
-        List<Member> sorted = new ArrayList<>(team);
-        sorted.sort(Comparator.comparing(Member::getName, String.CASE_INSENSITIVE_ORDER));
+            List<Member> sorted = new ArrayList<>(team);
+            Collator danish = Collator.getInstance(Locale.of("da", "DK"));
+        sorted.sort(Comparator.comparing(Member::getName, danish));
         for (Member member : sorted) {
             String type = (member instanceof MemberCompetitive) ? "Konkurrence" : "Motionist";
             IO.println(member.getMemberID() + " - " + member.getName() + " (" + member.calculateAge(member.getDateOfBirth()) + " år, " + type + ")");
@@ -518,7 +521,7 @@ public class UserInterface {
     }
 
     public void showAllMembers() {
-        if (club.getMembers().isEmpty()) {
+        if (club.getMemberSortedByName().isEmpty()) {
             IO.println("Der er ingen medlemmer");
             return;
         }
